@@ -108,12 +108,23 @@ a.logo{color:inherit;text-decoration:none}
 .box.recap li{margin-bottom:.3em}
 .prog2{margin:0 0 16px}
 .linkbtn{display:block;margin:12px auto 0;border:0;background:none;color:var(--mute);font-size:.8rem;text-decoration:underline}
+html[data-size="large"]{font-size:120%}
+[tabindex="-1"]:focus{outline:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px}
+.fact{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:12px}
+.fq{font-weight:800;font-size:1.05rem;line-height:1.35;margin:8px 0 10px}
+.fbtn{border:0;border-radius:12px;padding:9px 14px;font-weight:800;background:var(--pink);color:#fff}
+.fans{margin-top:10px;color:var(--ink)}
+.fans:empty{display:none}
+.planned2{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:0 16px;margin-top:12px;font-size:.92rem}
+.planned2 summary{cursor:pointer;font-weight:800;padding:13px 0}
+.planned2 p{color:var(--mute);margin:0 0 .8em}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="sk" viewBox="0 0 100 100"><g transform="rotate(-6 50 50)"><path d="M15.7 89H70.3A18.7 18.7 0 0 0 89 70.3V29.7A18.7 18.7 0 0 0 70.3 11H29.7A18.7 18.7 0 0 0 11 29.7V84.3A4.7 4.7 0 0 0 15.7 89Z" fill="#F0306E"/><path d="M65.7 57.6Q65.7 62.9 61.7 65.7Q57.8 68.5 50.2 68.5Q43.3 68.5 39.4 66.1Q35.5 63.6 34.3 58.6L41.6 57.4Q42.4 60.3 44.5 61.6Q46.6 62.9 50.4 62.9Q58.3 62.9 58.3 58.1Q58.3 56.5 57.4 55.5Q56.5 54.5 54.9 53.9Q53.2 53.2 48.6 52.3Q44.5 51.3 42.9 50.8Q41.4 50.2 40.1 49.4Q38.8 48.6 37.9 47.5Q37 46.4 36.5 44.9Q36 43.5 36 41.6Q36 36.7 39.7 34.1Q43.4 31.5 50.3 31.5Q57 31.5 60.4 33.6Q63.7 35.7 64.7 40.5L57.4 41.5Q56.9 39.2 55.1 38Q53.4 36.8 50.2 36.8Q43.4 36.8 43.4 41.1Q43.4 42.5 44.1 43.4Q44.8 44.3 46.2 44.9Q47.7 45.6 52 46.5Q57.2 47.6 59.4 48.5Q61.7 49.5 63 50.7Q64.3 51.9 65 53.7Q65.7 55.4 65.7 57.6Z" fill="#fff"/></g></symbol></svg>
-<button id="qx" type="button" title="Szybkie wyjście na neutralną stronę" aria-label="Szybkie wyjście – przejdź na neutralną stronę">✕ Wyjdź</button>
-<div class="app">
+<button id="qx" type="button" title="Szybkie wyjście na neutralną stronę (klawisz Esc)" aria-label="Szybkie wyjście: przejdź na neutralną stronę (klawisz Esc)">✕ Wyjdź</button>
+<main class="app">
 
 <section class="view on" id="home">
   <div class="in">
@@ -129,17 +140,24 @@ a.logo{color:inherit;text-decoration:none}
 </section>
 
 <section class="view" id="menu">
-  <div class="top"><a class="logo" href="https://seksiaki.netlify.app/" style="font-size:1.2rem" aria-label="Seksiaki – strona główna"><svg class="lg" style="width:34px;height:34px" aria-hidden="true"><use href="#sk"/></svg><span class="wm">Seksiaki</span></a><button class="theme" id="themeBtn" aria-label="Zmień motyw">🌓</button></div>
+  <div class="top"><a class="logo" href="https://seksiaki.netlify.app/" style="font-size:1.2rem" aria-label="Seksiaki – strona główna"><svg class="lg" style="width:34px;height:34px" aria-hidden="true"><use href="#sk"/></svg><span class="wm">Seksiaki</span></a></div>
+  <div class="tools"><button class="theme" id="themeBtn" type="button" aria-label="Zmień motyw: jasny lub ciemny">🌓 Motyw</button><button class="theme" id="sizeBtn" type="button" aria-pressed="false" aria-label="Większy tekst">A+ Większy tekst</button></div>
   <div class="install" id="installBox" hidden><span class="ic">📲</span><div id="installTxt"></div><button id="installBtn" hidden>Zainstaluj</button></div>
   <h2>Wybierz moduł</h2>
   <p style="color:var(--mute)">Każdy moduł to krótka lekcja i quiz. Zajmie Ci to kilka minut.</p>
   <div class="prog2"><div class="bar"><div id="progBar"></div></div><p class="meta" id="progTxt" style="margin:0"></p></div>
-  <a class="mod hl" id="menuSurvey" target="_blank" rel="noopener noreferrer" hidden><span class="ic" style="background:#F9D9E6">📝</span><span><h3>Powiedz nam, co myślisz</h3><small>Anonimowa ankieta · ok. 1 min</small></span></a>
+  <div class="fact" id="factBox" hidden><span class="tag" style="margin:0">💡 Fakt dnia</span><p class="fq" id="factQ"></p><button class="fbtn" id="factBtn" type="button">Sprawdź: mit czy fakt?</button><div class="fans" id="factA" role="status"></div></div>
+  <a class="mod hl" id="menuSurvey" target="_blank" rel="noopener noreferrer" hidden><span class="ic" aria-hidden="true" style="background:#F9D9E6">📝</span><span><h3>Powiedz nam, co myślisz</h3><small>Anonimowa ankieta · ok. 1 min</small></span></a>
   <div id="modList"></div>
-  <button class="mod" data-go="gloss"><span class="ic" style="background:#FFE9B8">📖</span><span><h3>Seksi-słownik</h3><small>Krótkie wyjaśnienia pojęć, z wyszukiwarką</small></span></button>
-  <button class="mod" data-go="support"><span class="ic" style="background:var(--mintbg)">🆘</span><span><h3>Wsparcie i pomoc</h3><small>Numery telefonów i podpowiedzi, gdzie szukać pomocy</small></span></button>
+  <button class="mod" data-go="gloss"><span class="ic" aria-hidden="true" style="background:#FFE9B8">📖</span><span><h3>Seksi-słownik</h3><small>Krótkie wyjaśnienia pojęć, z wyszukiwarką</small></span></button>
+  <button class="mod" data-go="support"><span class="ic" aria-hidden="true" style="background:var(--mintbg)">🆘</span><span><h3>Wsparcie i pomoc</h3><small>Numery telefonów i podpowiedzi, gdzie szukać pomocy</small></span></button>
   <div class="help"><b>Potrzebujesz z kimś porozmawiać?</b> Telefon zaufania dla dzieci i młodzieży: <b>116 111</b> (bezpłatny). W nagłej sytuacji dzwoń na <b>112</b>.</div>
-  <p class="aboutlink"><a href="https://seksiaki.netlify.app/">O projekcie Seksiaki ↗</a></p>
+  <details class="planned2"><summary>🔜 Planowane w Seksiaki <span class="tag">W przygotowaniu</span></summary>
+    <p><b>Tryb zajęć z kodem klasy.</b> Nauczyciel podaje klasie wspólny kod, a uczniowie rozwiązują quizy w aplikacji. Nauczyciel widzi zbiorcze, anonimowe wyniki klasy, bez danych osobowych uczniów. Aplikacja dla młodzieży zostaje bezpłatna.</p>
+    <p><b>Weryfikacja treści i źródeł.</b> Planujemy, żeby lekcje przejrzeli specjaliści (lekarze, psycholodzy, pedagodzy), i opublikować listę źródeł. Do tego czasu treści mają charakter edukacyjny i nie zastępują porady lekarza ani psychologa.</p>
+    <p class="meta" style="margin:0"><a href="https://seksiaki.netlify.app/#szkoly" target="_blank" rel="noopener">Więcej dla szkół ↗</a></p>
+  </details>
+  <p class="aboutlink"><a href="https://seksiaki.netlify.app/">O projekcie Seksiaki ↗</a> · <a href="https://seksiaki.netlify.app/#prywatnosc" target="_blank" rel="noopener">Prywatność i dane ↗</a></p>
   <p class="aboutlink"><b>Dla rodziców i szkół:</b> <a href="https://seksiaki.netlify.app/#rodzice" target="_blank" rel="noopener">dla rodziców ↗</a> · <a href="https://seksiaki.netlify.app/#szkoly" target="_blank" rel="noopener">dla szkół i edukatorów ↗</a></p>
   <label class="share"><input type="checkbox" id="shareChk" checked><span>Pomagaj ulepszać Seksiaki: zapisuj anonimowe wyniki quizów (bez imienia i innych danych osobowych). Możesz to wyłączyć w każdej chwili.</span></label>
   <button class="linkbtn" id="clrProg" type="button">Wyczyść postęp na tym urządzeniu</button>
@@ -157,7 +175,7 @@ a.logo{color:inherit;text-decoration:none}
   <div class="bar"><div id="prog"></div></div>
   <div class="count" id="qCount"></div>
   <div class="q" id="qText"></div>
-  <div id="qOpts"></div>
+  <div id="qOpts" role="group" aria-labelledby="qText"></div>
   <div class="fb" id="fb" role="status" aria-live="polite"><strong id="fbH"></strong><span id="fbT"></span></div>
   <button class="btn" id="next" style="display:none">Dalej</button>
 </section>
@@ -199,10 +217,10 @@ a.logo{color:inherit;text-decoration:none}
   <p class="meta" id="gEmpty" hidden>Nic nie znaleziono. Spróbuj innego słowa.</p>
 </section>
 
-</div>
+</main>
 <script type="application/json" id="content-data">
 {
- "version": 3,
+ "version": 4,
  "surveyUrl": "https://forms.gle/nD8uWP5uZakJE4YSA",
  "modules": [
   {
@@ -935,6 +953,128 @@ a.logo{color:inherit;text-decoration:none}
    "cat": "internet",
    "def": "Groźby opublikowania intymnych zdjęć, by coś wymusić. To nie Twoja wina. Nie płać i nie wysyłaj więcej, zachowaj dowody, zgłoś sprawę i powiedz zaufanej osobie lub zadzwoń pod 116 111."
   }
+ ],
+ "facts": [
+  {
+   "v": "Mit",
+   "q": "Za pierwszym razem nie da się zajść w ciążę.",
+   "a": "Ciąża jest możliwa za każdym razem, także za pierwszym."
+  },
+  {
+   "v": "Fakt",
+   "q": "Prezerwatywa chroni przed ciążą i przed większością infekcji przenoszonych drogą płciową.",
+   "a": "Użyta prawidłowo, od początku do końca, jest jedną z najlepszych form ochrony."
+  },
+  {
+   "v": "Mit",
+   "q": "Jeśli ktoś wygląda zdrowo, na pewno nie ma żadnej infekcji.",
+   "a": "Wiele infekcji długo nie daje objawów, więc po wyglądzie ich nie poznasz."
+  },
+  {
+   "v": "Mit",
+   "q": "Masturbacja szkodzi zdrowiu.",
+   "a": "Nie szkodzi zdrowiu ani płodności. To normalne i prywatne."
+  },
+  {
+   "v": "Fakt",
+   "q": "Zgodę można wycofać w każdej chwili, także w trakcie.",
+   "a": "„Stop” oznacza stop, nawet jeśli wcześniej było „tak”."
+  },
+  {
+   "v": "Mit",
+   "q": "Brak sprzeciwu to zgoda.",
+   "a": "Zgoda to wyraźne „tak”. Cisza czy zamarcie nie oznaczają zgody."
+  },
+  {
+   "v": "Mit",
+   "q": "Przerywany stosunek to skuteczna antykoncepcja.",
+   "a": "To metoda zawodna, z wysokim odsetkiem wpadek."
+  },
+  {
+   "v": "Fakt",
+   "q": "Każde ciało jest inne, także narządy płciowe i piersi.",
+   "a": "Różnorodność jest normą, a zdjęcia z internetu często są retuszowane."
+  },
+  {
+   "v": "Fakt",
+   "q": "W pierwszych latach po pierwszej miesiączce cykl bywa nieregularny.",
+   "a": "Cykl dopiero się stabilizuje. Jeśli coś Cię niepokoi, zapytaj lekarza."
+  },
+  {
+   "v": "Mit",
+   "q": "Dojrzewanie u wszystkich zaczyna się w tym samym wieku.",
+   "a": "Tempo jest bardzo różne, a bycie „wcześniej” lub „później” zwykle nie jest problemem."
+  },
+  {
+   "v": "Fakt",
+   "q": "Rozsyłanie cudzych intymnych zdjęć bez zgody to przemoc.",
+   "a": "Nie rozsyłaj, usuń i w razie potrzeby zgłoś. Jeśli to Ciebie dotyczy, to nie Twoja wina."
+  },
+  {
+   "v": "Fakt",
+   "q": "Nikt nie może Cię zmusić do wysłania zdjęcia.",
+   "a": "Masz prawo odmówić i nie musisz się tłumaczyć."
+  },
+  {
+   "v": "Mit",
+   "q": "Filmy dla dorosłych pokazują, jak wygląda prawdziwa bliskość.",
+   "a": "To scenariusz i fikcja. W prawdziwej bliskości liczą się zgoda, rozmowa i komfort obu osób."
+  },
+  {
+   "v": "Fakt",
+   "q": "Szczepienie chroni przed niektórymi typami wirusa HPV.",
+   "a": "Szczepienia i badania profilaktyczne zmniejszają ryzyko poważnych skutków. Zapytaj lekarza o aktualne zasady."
+  },
+  {
+   "v": "Mit",
+   "q": "O zdrowiu seksualnym wstyd rozmawiać z lekarzem.",
+   "a": "Lekarze zajmują się tym na co dzień. To normalna część opieki zdrowotnej."
+  },
+  {
+   "v": "Fakt",
+   "q": "Odrzucenie boli, ale „nie” trzeba uszanować.",
+   "a": "Pozwól sobie na emocje, pogadaj z kimś bliskim i nie naciskaj."
+  },
+  {
+   "v": "Mit",
+   "q": "Zazdrość to dowód miłości.",
+   "a": "Zazdrość to emocja. Kontrolowanie i sprawdzanie telefonu to nie troska, tylko sygnał ostrzegawczy."
+  },
+  {
+   "v": "Fakt",
+   "q": "Aseksualność to orientacja, a nie choroba.",
+   "a": "Osoby aseksualne odczuwają pociąg seksualny rzadko lub wcale i mogą potrzebować bliskości."
+  },
+  {
+   "v": "Mit",
+   "q": "Tylko dziewczęta muszą dbać o antykoncepcję.",
+   "a": "Za bezpieczeństwo odpowiadają obie osoby."
+  },
+  {
+   "v": "Fakt",
+   "q": "Większość infekcji przenoszonych drogą płciową da się wyleczyć lub kontrolować.",
+   "a": "Im wcześniej się zbadasz, tym łatwiej. To zwykła wizyta u lekarza."
+  },
+  {
+   "v": "Mit",
+   "q": "W długim związku nie trzeba pytać o zgodę.",
+   "a": "Zgoda obowiązuje w każdej relacji, także w długim związku."
+  },
+  {
+   "v": "Fakt",
+   "q": "Telefon 116 111 jest dla Ciebie, gdy potrzebujesz z kimś porozmawiać.",
+   "a": "To bezpłatny telefon zaufania dla dzieci i młodzieży. W nagłej sytuacji dzwoń na 112."
+  },
+  {
+   "v": "Mit",
+   "q": "Trądzik i pot w czasie dojrzewania znaczą, że ktoś o siebie nie dba.",
+   "a": "To efekt zmian hormonalnych, który dotyczy większości osób. Pomagają higiena, ruch i sen."
+  },
+  {
+   "v": "Fakt",
+   "q": "W sieci też obowiązują granice i zgoda.",
+   "a": "Prywatność, zdjęcia i rozmowy wymagają szacunku. Nie musisz zgadzać się na to, co Cię krępuje."
+  }
  ]
 }
 </script>
@@ -948,7 +1088,7 @@ function renderProg(){
   if(!CONTENT)return;
   var p=getProg(),tot=0,dn=0;
   CONTENT.modules.forEach(function(m){if(m.status!=='soon'&&m.quiz&&m.quiz.length){tot++;if(p[m.id])dn++}});
-  $('progBar').style.width=(tot?dn/tot*100:0)+'%';
+  pb('progBar',tot?dn/tot*100:0);
   $('progTxt').textContent='Ukończone moduły: '+dn+' z '+tot+' · postęp zapisuje się tylko na tym telefonie';
 }
 function shareOn(){try{return localStorage.getItem('sk_share')!=='0'}catch(e){return true}}
@@ -965,8 +1105,9 @@ function sendResult(n){
   }catch(e){return false}
 }
 var $=function(id){return document.getElementById(id)};
+function pb(id,p){var e=$(id),b=e.parentNode;e.style.width=p+'%';b.setAttribute('role','progressbar');b.setAttribute('aria-valuemin','0');b.setAttribute('aria-valuemax','100');b.setAttribute('aria-valuenow',String(Math.round(p)));b.setAttribute('aria-label','Postęp')}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function show(id){document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0);if(id==='menu'&&CONTENT){renderMenu();renderProg()}}
+function show(id){document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0);if(id==='menu'&&CONTENT){renderMenu();renderProg()}var h=$(id).querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 document.addEventListener('click',function(e){
   var g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}
   var m=e.target.closest('[data-mod]');if(m&&!m.disabled){openLesson(+m.dataset.mod)}
@@ -977,7 +1118,7 @@ function loadContent(){
   try{
     CONTENT=JSON.parse($('content-data').textContent);
     if(!CONTENT||!Array.isArray(CONTENT.modules))throw new Error('format');
-    renderMenu();renderGloss();renderProg();
+    renderMenu();renderGloss();renderProg();renderFact();
     var u=CONTENT.surveyUrl,ms=$('menuSurvey');
     if(u){ms.href=u;ms.hidden=false}else{ms.hidden=true}
   }catch(err){
@@ -990,7 +1131,7 @@ function renderMenu(){
     var soon=m.status==='soon',b=document.createElement('button');
     b.className='mod';
     if(soon)b.disabled=true;else b.dataset.mod=i;
-    var ic=document.createElement('span');ic.className='ic';ic.style.background=m.iconBg||'var(--line)';ic.textContent=m.icon||'📘';
+    var ic=document.createElement('span');ic.className='ic';ic.style.background=m.iconBg||'var(--line)';ic.textContent=m.icon||'📘';ic.setAttribute('aria-hidden','true');
     var tx=document.createElement('span'),h=document.createElement('h3'),sm=document.createElement('small');
     h.textContent='Moduł '+(i+1)+': '+m.title;
     if(soon){var tg=document.createElement('span');tg.className='tag';tg.textContent='wkrótce';h.appendChild(document.createTextNode(' '));h.appendChild(tg)}
@@ -1027,9 +1168,9 @@ $('toQuiz').onclick=function(){qi=0;score=0;picks=[];show('quiz');renderQ()};
 $('quitQuiz').onclick=function(){show('lesson')};
 function renderQ(){
   var qs=CONTENT.modules[cur].quiz,q=qs[qi];locked=false;
-  $('prog').style.width=(qi/qs.length*100)+'%';
+  pb('prog',qi/qs.length*100);
   $('qCount').textContent='Pytanie '+(qi+1)+' z '+qs.length;
-  $('qText').textContent=q.q;
+  $('qText').textContent=q.q;$('qText').tabIndex=-1;$('qText').focus({preventScroll:true});
   $('fb').className='fb';$('next').style.display='none';
   var box=$('qOpts');box.innerHTML='';
   q.options.forEach(function(t,k){var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){answer(k)};box.appendChild(b)});
@@ -1038,6 +1179,7 @@ function answer(k){
   if(locked)return;locked=true;
   var qs=CONTENT.modules[cur].quiz,q=qs[qi],ok=k===q.answer,btns=$('qOpts').children;
   if(ok)score++;
+  q.options.forEach(function(t,i){if(i===q.answer)btns[i].setAttribute('aria-label',t+', poprawna odpowiedź');else if(i===k)btns[i].setAttribute('aria-label',t+', Twoja odpowiedź, błędna')});
   picks[qi]={k:k+1,ok:ok};
   for(var i=0;i<btns.length;i++){
     if(i===q.answer)btns[i].classList.add('ok');
@@ -1049,7 +1191,7 @@ function answer(k){
   $('fb').className='fb show '+(ok?'good':'bad');
   $('next').textContent=qi===qs.length-1?'Zobacz wynik':'Dalej';
   $('next').style.display='block';
-  $('prog').style.width=((qi+1)/qs.length*100)+'%';
+  pb('prog',(qi+1)/qs.length*100);
 }
 $('next').onclick=function(){
   var n=CONTENT.modules[cur].quiz.length;
@@ -1095,7 +1237,27 @@ $('gChips').onclick=function(e){
 };
 $('nextMod').onclick=function(){if(nextIdx>=0)openLesson(nextIdx)};
 $('clrProg').onclick=function(){if(confirm('Wyczyścić postęp na tym urządzeniu?')){try{localStorage.removeItem('sk_prog')}catch(e){}renderMenu();renderProg()}};
-$('qx').onclick=function(){location.replace('https://www.google.com/')};
+function quickExit(){location.replace('https://www.google.com/')}
+$('qx').onclick=quickExit;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')quickExit()});
+function dayIndex(){var n=new Date();return Math.floor((n.getTime()-n.getTimezoneOffset()*60000)/86400000)}
+function renderFact(){
+  var f=CONTENT.facts;
+  if(!f||!f.length){$('factBox').hidden=true;return}
+  var it=f[dayIndex()%f.length];
+  $('factQ').textContent=it.q;$('factA').textContent='';$('factBtn').hidden=false;$('factBox').hidden=false;
+  $('factBtn').onclick=function(){
+    var b=document.createElement('b');b.textContent=it.v+'. ';
+    $('factA').appendChild(b);$('factA').appendChild(document.createTextNode(it.a));$('factBtn').hidden=true;
+  };
+}
+function setSize(on){
+  if(on)document.documentElement.setAttribute('data-size','large');else document.documentElement.removeAttribute('data-size');
+  $('sizeBtn').setAttribute('aria-pressed',on?'true':'false');
+  try{localStorage.setItem('sk_size',on?'1':'0')}catch(e){}
+}
+$('sizeBtn').onclick=function(){setSize($('sizeBtn').getAttribute('aria-pressed')!=='true')};
+(function(){var on=false;try{on=localStorage.getItem('sk_size')==='1'}catch(e){}if(on)setSize(true)})();
 $('shareChk').checked=shareOn();
 $('shareChk').onchange=function(){setShare(this.checked)};
 loadContent();
