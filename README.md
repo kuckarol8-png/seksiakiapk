@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 27e94526c72b33f91b266d186f907a8355961d58)
 # seksiakiapk
 
 Repozytorium aplikacji Seksiaki: https://seksiakiapk.netlify.app/
