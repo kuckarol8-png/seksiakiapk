@@ -10,7 +10,7 @@ function renderProg(){
   pb('progBar',tot?dn/tot*100:0);
   $('progTxt').textContent='Ukończone moduły: '+dn+' z '+tot+' · postęp zapisuje się tylko na tym telefonie';
 }
-function shareOn(){try{return localStorage.getItem('sk_share')==='1'}catch(e){return false}}
+function shareOn(){try{return localStorage.getItem('sk_share')!=='0'}catch(e){return true}}
 function setShare(v){try{localStorage.setItem('sk_share',v?'1':'0')}catch(e){}}
 function sendResult(n){
   if(!shareOn())return false;

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'seksiaki-apk-';
-const CACHE_NAME = CACHE_PREFIX + 'v3';
+const CACHE_NAME = CACHE_PREFIX + 'v4';
 const APP_ROOT_URL = new URL('./', self.registration.scope).href;
 const APP_SHELL_URL = new URL('./index.html', self.registration.scope).href;
 const MANIFEST_URL = new URL('./manifest.json', self.registration.scope).href;
