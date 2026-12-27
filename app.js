@@ -12,16 +12,15 @@ function renderProg(){
 }
 function shareOn(){try{return localStorage.getItem('sk_share')!=='0'}catch(e){return true}}
 function setShare(v){try{localStorage.setItem('sk_share',v?'1':'0')}catch(e){}}
-function sendResult(n){
-  if(!shareOn())return false;
+function sendResult(n,enabled){
+  if(!enabled)return Promise.resolve('disabled');
   try{
     var b=new URLSearchParams();
     b.append(SUBMIT.mod,CONTENT.modules[cur].title);
     b.append(SUBMIT.score,score+'/'+n);
     b.append(SUBMIT.ans,picks.map(function(p,i){return 'P'+(i+1)+':'+p.k+(p.ok?'+':'-')}).join(' '));
-    fetch(SUBMIT.url,{method:'POST',mode:'no-cors',body:b}).catch(function(){});
-    return true;
-  }catch(e){return false}
+    return fetch(SUBMIT.url,{method:'POST',mode:'no-cors',body:b}).then(function(){return 'started'},function(){return 'failed'});
+  }catch(e){return Promise.resolve('failed')}
 }
 var $=function(id){return document.getElementById(id)};
 function pb(id,p){var e=$(id),b=e.parentNode;e.style.width=p+'%';b.setAttribute('role','progressbar');b.setAttribute('aria-valuemin','0');b.setAttribute('aria-valuemax','100');b.setAttribute('aria-valuenow',String(Math.round(p)));b.setAttribute('aria-label','Postęp')}
@@ -117,12 +116,17 @@ $('next').onclick=function(){
   if(qi<n-1){qi++;renderQ()}else{finish(n)}
 };
 function finish(n){
-  var sent=sendResult(n);
+  var sendEnabled=shareOn();
+  var sendState=sendResult(n,sendEnabled);
   saveProg(CONTENT.modules[cur].id,score,n);
   nextIdx=-1;
   for(var i=cur+1;i<CONTENT.modules.length;i++){var mm=CONTENT.modules[i];if(mm.status!=='soon'&&mm.quiz&&mm.quiz.length){nextIdx=i;break}}
   $('nextMod').hidden=nextIdx<0;
-  $('shareNote').textContent=sent?'Rozpoczęto wysyłanie anonimowego wyniku quizu. Nie możemy potwierdzić jego zapisu w Google Forms.':'';
+  $('shareNote').textContent=sendEnabled?'Próba wysłania wyniku…':'Wysyłanie wyników jest wyłączone. Wynik nie został wysłany.';
+  sendState.then(function(state){
+    if(state==='started')$('shareNote').textContent='Prośba o zapis wyniku została wysłana. Google Forms nie zwraca aplikacji potwierdzenia zapisu.';
+    else if(state==='failed')$('shareNote').textContent='Nie udało się potwierdzić wysyłki. Sprawdź połączenie; aplikacja nie ponowi próby automatycznie.';
+  });
   $('rScore').textContent=score+'/'+n;
   var all=score===n,half=score>=n/2;
   $('rTitle').textContent=all?'Super robota! 🎉':half?'Dobrze Ci idzie 👍':'Warto wrócić do lekcji 📖';
