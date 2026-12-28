@@ -19,7 +19,19 @@ function sendResult(n,enabled){
     b.append(SUBMIT.mod,CONTENT.modules[cur].title);
     b.append(SUBMIT.score,score+'/'+n);
     b.append(SUBMIT.ans,picks.map(function(p,i){return 'P'+(i+1)+':'+p.k+(p.ok?'+':'-')}).join(' '));
-    return fetch(SUBMIT.url,{method:'POST',mode:'no-cors',body:b}).then(function(){return 'started'},function(){return 'failed'});
+    return new Promise(function(resolve){
+      var settled=false;
+      var timer=setTimeout(function(){finish('timed-out')},15000);
+      function finish(state){
+        if(settled)return;
+        settled=true;
+        clearTimeout(timer);
+        resolve(state);
+      }
+      try{
+        fetch(SUBMIT.url,{method:'POST',mode:'no-cors',body:b}).then(function(){finish('started')},function(){finish('failed')});
+      }catch(e){finish('failed')}
+    });
   }catch(e){return Promise.resolve('failed')}
 }
 var $=function(id){return document.getElementById(id)};
@@ -125,6 +137,7 @@ function finish(n){
   $('shareNote').textContent=sendEnabled?'Próba wysłania wyniku…':'Wysyłanie wyników jest wyłączone. Wynik nie został wysłany.';
   sendState.then(function(state){
     if(state==='started')$('shareNote').textContent='Prośba o zapis wyniku została wysłana. Google Forms nie zwraca aplikacji potwierdzenia zapisu.';
+    else if(state==='timed-out')$('shareNote').textContent='Wysyłka trwa dłużej. Nie wiemy, czy wynik został zapisany. Sprawdź połączenie; aplikacja nie ponawia próby automatycznie.';
     else if(state==='failed')$('shareNote').textContent='Nie udało się potwierdzić wysyłki. Sprawdź połączenie; aplikacja nie ponowi próby automatycznie.';
   });
   $('rScore').textContent=score+'/'+n;
